@@ -1,0 +1,26 @@
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+
+# Backend (Java y Maven)
+target/
+*.class
+*.log
+
+# Frontend (Angular y Node.js)
+node_modules/
+dist/
+.angular/
+coverage/
+
+# Editores
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+~$*
