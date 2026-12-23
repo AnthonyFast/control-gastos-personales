@@ -1,8 +1,11 @@
 package ec.edu.uteq.gastos;
 
 import ec.edu.uteq.gastos.config.AppConfig;
+import ec.edu.uteq.gastos.entity.Categoria;
 import ec.edu.uteq.gastos.entity.NombreRol;
+import ec.edu.uteq.gastos.entity.NombreTipo;
 import ec.edu.uteq.gastos.entity.Rol;
+import ec.edu.uteq.gastos.entity.TipoCategoria;
 import ec.edu.uteq.gastos.entity.Usuario;
 import java.time.Clock;
 import java.time.Instant;
@@ -29,5 +32,11 @@ public final class DatosPrueba {
         Usuario usuario = new Usuario("María León", CORREO, HASH, new Rol(rol), AHORA);
         ReflectionTestUtils.setField(usuario, "id", id);
         return usuario;
+    }
+
+    public static Categoria crearCategoria(Long id, String nombre, NombreTipo tipo, Usuario usuario) {
+        Categoria categoria = new Categoria(nombre, new TipoCategoria(tipo), "#00897B", "fitness_center", usuario);
+        ReflectionTestUtils.setField(categoria, "id", id);
+        return categoria;
     }
 }
