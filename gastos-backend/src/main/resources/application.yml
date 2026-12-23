@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: gastos-backend
+  profiles:
+    default: dev
+  config:
+    # Lee el archivo .env de la raíz del repositorio, se ejecute desde la raíz o desde gastos-backend
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:../.env[.properties]
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Comprueba que las entidades coincidan con las tablas, sin modificarlas
+      ddl-auto: validate
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    secreto: ${JWT_SECRET}
+    vigencia: 60m
+  admin:
+    correo: ${ADMIN_CORREO:}
+    contrasena: ${ADMIN_PASSWORD:}
+
+springdoc:
+  api-docs:
+    path: /api/v3/api-docs
+  swagger-ui:
+    path: /api/docs
