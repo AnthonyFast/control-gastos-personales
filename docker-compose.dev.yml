@@ -1,0 +1,6 @@
+# Solo desarrollo: publica la base de datos en este equipo para conectar el backend y pgAdmin.
+# En producción no se usa, porque la base de datos no debe quedar accesible desde la red (DA-01).
+services:
+  gastos-db:
+    ports:
+      - "127.0.0.1:${DB_PUERTO:-5433}:5432"

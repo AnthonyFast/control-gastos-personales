@@ -1,0 +1,26 @@
+# Por ahora levanta solo la base de datos. El backend y el frontend se agregan con el instalador (artefacto 19).
+services:
+  gastos-db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: gastos_db
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      TZ: America/Guayaquil
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # PostgreSQL ejecuta los .sql de esta carpeta al crear el volumen; no entra en las subcarpetas
+      - ./database:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d gastos_db"]
+      interval: 10s
+      retries: 5
+    mem_limit: 1g
+    networks: [red-gastos]
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+
+networks:
+  red-gastos:
