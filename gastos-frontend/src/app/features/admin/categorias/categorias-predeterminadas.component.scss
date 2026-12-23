@@ -1,0 +1,30 @@
+.ayuda {
+  max-width: 44rem;
+  margin-bottom: 1.25rem;
+  color: var(--tinta-suave);
+}
+
+.lista-categorias {
+  max-width: 44rem;
+}
+
+.detalle {
+  display: block;
+}
+
+// Celular: el botón baja a su propia línea para no cortar los nombres
+.lista-categorias li {
+  flex-wrap: wrap;
+}
+
+.estado-boton {
+  flex: 1 0 100%;
+  min-height: 2.75rem;
+}
+
+@media (min-width: 600px) {
+  .estado-boton {
+    flex: 0 0 7.25rem;
+    padding: 0;
+  }
+}

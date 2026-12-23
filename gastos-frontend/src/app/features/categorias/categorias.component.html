@@ -1,0 +1,53 @@
+<div class="cabecera">
+  <h1>Categorías</h1>
+  <button type="button" class="boton" (click)="formulario.abrir()">
+    <span class="material-icons" aria-hidden="true">add</span>
+    Nueva categoría
+  </button>
+</div>
+
+@if (fallo()) {
+  <div class="estado">
+    <p>No se pudieron cargar las categorías.</p>
+    <button type="button" class="boton" (click)="cargar()">Reintentar</button>
+  </div>
+} @else if (categorias()) {
+  <div class="grupos">
+    @for (grupo of grupos(); track grupo.titulo) {
+      <section [attr.aria-label]="grupo.titulo">
+        <h2>{{ grupo.titulo }}</h2>
+        <ul class="lista-categorias">
+          @for (categoria of grupo.categorias; track categoria.id) {
+            <li>
+              <app-icono-categoria [icono]="categoria.icono" [color]="categoria.color" />
+              <span class="nombre">{{ categoria.nombre }}</span>
+              @if (categoria.predeterminada) {
+                <span class="nota">Predeterminada</span>
+              } @else {
+                <button
+                  type="button"
+                  class="boton-icono"
+                  [attr.aria-label]="'Editar ' + categoria.nombre"
+                  (click)="formulario.abrir(categoria)">
+                  <span class="material-icons" aria-hidden="true">edit</span>
+                </button>
+                <button
+                  type="button"
+                  class="boton-icono"
+                  [attr.aria-label]="'Eliminar ' + categoria.nombre"
+                  (click)="eliminacion.abrir(categoria)">
+                  <span class="material-icons" aria-hidden="true">delete</span>
+                </button>
+              }
+            </li>
+          }
+        </ul>
+      </section>
+    }
+  </div>
+} @else {
+  <p class="estado" role="status">Cargando categorías…</p>
+}
+
+<app-categoria-form #formulario (guardar)="guardar($event)" />
+<app-eliminar-categoria #eliminacion [categorias]="categorias() ?? []" (eliminada)="avisarEliminada($event)" />

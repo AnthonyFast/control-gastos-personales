@@ -12,8 +12,14 @@ interface OpcionMenu {
 
 /** Cada módulo agrega aquí su opción cuando se termina. */
 const OPCIONES: Record<Rol, OpcionMenu[]> = {
-  USUARIO: [{ ruta: '/panel', texto: 'Panel', icono: 'home' }],
-  ADMINISTRADOR: [{ ruta: '/admin/usuarios', texto: 'Usuarios', icono: 'group' }],
+  USUARIO: [
+    { ruta: '/panel', texto: 'Panel', icono: 'home' },
+    { ruta: '/categorias', texto: 'Categorías', icono: 'category' },
+  ],
+  ADMINISTRADOR: [
+    { ruta: '/admin/usuarios', texto: 'Usuarios', icono: 'group' },
+    { ruta: '/admin/categorias', texto: 'Categorías', icono: 'category' },
+  ],
 };
 
 @Component({

@@ -1,0 +1,65 @@
+<dialog #dialogo aria-labelledby="categoria-titulo">
+  <form [formGroup]="formulario" (ngSubmit)="enviar()" novalidate>
+    <h2 id="categoria-titulo">{{ categoria() ? 'Editar categoría' : 'Nueva categoría' }}</h2>
+
+    @let errorNombre = obtenerErrorNombre();
+    <div class="campo">
+      <label for="categoria-nombre">Nombre</label>
+      <input
+        id="categoria-nombre"
+        type="text"
+        formControlName="nombre"
+        autocomplete="off"
+        aria-describedby="categoria-nombre-error"
+        [attr.aria-invalid]="!!errorNombre" />
+      @if (errorNombre) {
+        <p id="categoria-nombre-error" class="campo-error">{{ errorNombre }}</p>
+      }
+    </div>
+
+    @let errorTipo = obtenerErrorTipo();
+    <fieldset>
+      <legend>Tipo</legend>
+      <div class="tipos">
+        <label class="tipo"><input type="radio" formControlName="tipo" value="GASTO" /> Gasto</label>
+        <label class="tipo"><input type="radio" formControlName="tipo" value="INGRESO" /> Ingreso</label>
+      </div>
+      @if (errorTipo) {
+        <p class="campo-error" role="alert">{{ errorTipo }}</p>
+      }
+    </fieldset>
+
+    <fieldset>
+      <legend>Color</legend>
+      <div class="opciones">
+        @for (color of colores(); track color.valor) {
+          <label class="opcion" [style.background-color]="color.valor" [title]="color.texto">
+            <input type="radio" formControlName="color" [value]="color.valor" />
+            <span class="material-icons marca" aria-hidden="true">check</span>
+            <span class="solo-lectores">{{ color.texto }}</span>
+          </label>
+        }
+      </div>
+    </fieldset>
+
+    <fieldset [style.--color-elegido]="formulario.controls.color.value">
+      <legend>Ícono</legend>
+      <div class="opciones">
+        @for (icono of iconos(); track icono.valor) {
+          <label class="opcion opcion-icono" [title]="icono.texto">
+            <input type="radio" formControlName="icono" [value]="icono.valor" />
+            <span class="material-icons" aria-hidden="true">{{ icono.valor }}</span>
+            <span class="solo-lectores">{{ icono.texto }}</span>
+          </label>
+        }
+      </div>
+    </fieldset>
+
+    <div class="acciones">
+      <button type="button" class="boton boton-secundario" (click)="cerrar()">Cancelar</button>
+      <button type="submit" class="boton" [disabled]="guardando()">
+        {{ guardando() ? 'Guardando…' : 'Guardar' }}
+      </button>
+    </div>
+  </form>
+</dialog>

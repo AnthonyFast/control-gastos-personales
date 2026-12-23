@@ -5,7 +5,7 @@ Aplicación web para registrar ingresos y gastos, clasificarlos por categorías,
 Proyecto de la asignatura Proceso de Software, 6to Software "A", Universidad Técnica Estatal de Quevedo (UTEQ).
 Docente: Ing. Portilla Olvera Gilberto Elias.
 
-> Estado: en construcción. Terminado: autenticación y gestión de usuarios (14.1).
+> Estado: en construcción. Terminado: autenticación y usuarios (14.1) y categorías (14.2).
 
 ## Equipo
 
