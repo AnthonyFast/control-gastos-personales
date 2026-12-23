@@ -1,0 +1,69 @@
+<h1>Usuarios</h1>
+
+<div class="campo buscador">
+  <label for="buscar">Buscar por nombre o correo</label>
+  <input id="buscar" type="search" [formControl]="buscar" autocomplete="off" />
+</div>
+
+@let lista = usuarios();
+@if (fallo()) {
+  <div class="estado">
+    <p>No se pudo cargar la lista de usuarios.</p>
+    <button type="button" class="boton" (click)="reintentar()">Reintentar</button>
+  </div>
+} @else if (lista) {
+  @if (lista.length > 0) {
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Nombre</th>
+          <th scope="col">Rol</th>
+          <th scope="col">Registro</th>
+          <th scope="col">Estado</th>
+          <th scope="col"><span class="solo-lectores">Acción</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (usuario of lista; track usuario.id) {
+          <tr>
+            <td class="persona">
+              <strong>{{ usuario.nombre }}</strong>
+              <span class="correo">{{ usuario.correo }}</span>
+            </td>
+            <td data-titulo="Rol">{{ usuario.rol === 'ADMINISTRADOR' ? 'Administrador' : 'Usuario' }}</td>
+            <td data-titulo="Registro">{{ usuario.fechaRegistro | date: 'dd/MM/yyyy' }}</td>
+            <td data-titulo="Estado">
+              <span [class]="usuario.activo ? 'activo' : 'inactivo'">
+                {{ usuario.activo ? 'Activo' : 'Inactivo' }}
+              </span>
+            </td>
+            <td class="accion">
+              @if (usuario.id === miId()) {
+                <span class="correo">Su cuenta</span>
+              } @else {
+                <button
+                  type="button"
+                  class="boton boton-secundario"
+                  [disabled]="guardandoId() === usuario.id"
+                  [attr.aria-label]="(usuario.activo ? 'Desactivar a ' : 'Activar a ') + usuario.nombre"
+                  (click)="solicitarCambio(usuario)">
+                  {{ usuario.activo ? 'Desactivar' : 'Activar' }}
+                </button>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <p class="estado">Ningún usuario coincide con la búsqueda.</p>
+  }
+} @else {
+  <p class="estado" role="status">Cargando usuarios…</p>
+}
+
+<app-dialogo-confirmacion
+  [titulo]="'¿Desactivar a ' + (seleccionado()?.nombre ?? '') + '?'"
+  mensaje="No podrá iniciar sesión hasta que la cuenta se active de nuevo. Sus datos se conservan."
+  textoAceptar="Desactivar"
+  (confirmado)="cambiarEstado()" />

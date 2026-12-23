@@ -1,0 +1,50 @@
+.lista {
+  position: fixed;
+  z-index: 10;
+  top: 1rem;
+  right: 1rem;
+  left: 1rem;
+  display: grid;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.notificacion {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  border-radius: 6px;
+  color: var(--papel);
+  background: var(--exito);
+  pointer-events: auto;
+}
+
+.notificacion-error {
+  background: var(--error);
+}
+
+button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 6px;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline-color: currentColor;
+    outline-offset: -4px;
+  }
+}
+
+@media (min-width: 768px) {
+  .lista {
+    left: auto;
+    width: 26rem;
+  }
+}

@@ -1,0 +1,148 @@
+// Celular: menú inferior. Desde 768 px: menú lateral (RNF-13)
+:host {
+  display: grid;
+  grid-template: 'franja' auto 'barra' auto 'contenido' 1fr 'menu' auto / minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+.franja {
+  grid-area: franja;
+}
+
+.barra {
+  grid-area: barra;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--linea);
+  background: var(--papel);
+}
+
+.sistema {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.nombre {
+  flex: 1;
+  overflow: hidden;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.salir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--fondo);
+  }
+}
+
+.salir-texto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.menu {
+  grid-area: menu;
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: space-around;
+  border-top: 1px solid var(--linea);
+  background: var(--papel);
+
+  a {
+    display: grid;
+    flex: 1;
+    justify-items: center;
+    align-content: center;
+    min-height: 3.75rem;
+    font-size: 0.9375rem;
+    text-decoration: none;
+    color: var(--tinta-suave);
+  }
+
+  .activa {
+    color: var(--tinta);
+    box-shadow: inset 0 3px 0 var(--tinta);
+  }
+}
+
+.contenido {
+  grid-area: contenido;
+  padding: 1.5rem 1rem;
+}
+
+@media (min-width: 768px) {
+  :host {
+    grid-template: 'franja franja' auto 'barra barra' auto 'menu contenido' 1fr / 14rem minmax(0, 1fr);
+  }
+
+  .barra {
+    padding: 0.5rem 1.5rem;
+  }
+
+  .salir {
+    padding: 0 0.75rem;
+  }
+
+  .salir-texto {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+
+  .menu {
+    position: static;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0.25rem;
+    padding: 1rem 0.75rem;
+    border-top: 0;
+    border-right: 1px solid var(--linea);
+
+    a {
+      display: flex;
+      flex: none;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 2.75rem;
+      padding: 0 0.75rem;
+      border-radius: 6px;
+      font-size: 1rem;
+
+      &:hover {
+        background: var(--fondo);
+      }
+    }
+
+    .activa {
+      background: var(--fondo);
+      box-shadow: inset 4px 0 0 var(--tinta);
+    }
+  }
+
+  .contenido {
+    padding: 2rem;
+  }
+}
