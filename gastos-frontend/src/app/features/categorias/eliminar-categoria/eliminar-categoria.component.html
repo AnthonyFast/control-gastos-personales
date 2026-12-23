@@ -1,0 +1,42 @@
+<dialog #dialogo aria-labelledby="eliminar-titulo">
+  <form [formGroup]="formulario" (ngSubmit)="eliminar()" novalidate>
+    <h2 id="eliminar-titulo">¿Eliminar «{{ categoria()?.nombre }}»?</h2>
+
+    @let reemplazo = formulario.controls.reemplazo;
+    @if (pideReemplazo()) {
+      <p role="status">
+        Esta categoría tiene movimientos o presupuestos. Elija a cuál pasarlos; si ambas tienen presupuesto en el
+        mismo mes, se suman.
+      </p>
+      <div class="campo">
+        <label for="reemplazo">Pasar los registros a</label>
+        <select
+          id="reemplazo"
+          formControlName="reemplazo"
+          aria-describedby="reemplazo-error"
+          [attr.aria-invalid]="reemplazo.touched && reemplazo.invalid">
+          <option value="">Elija una categoría</option>
+          @for (opcion of reemplazosPosibles(); track opcion.id) {
+            <option [value]="opcion.id">{{ opcion.nombre }}</option>
+          }
+        </select>
+        @if (reemplazo.touched && reemplazo.invalid) {
+          <p id="reemplazo-error" class="campo-error">Elija la categoría de reemplazo</p>
+        }
+      </div>
+    } @else {
+      <p>Esta acción no se puede deshacer.</p>
+    }
+
+    @if (mensajeError()) {
+      <p class="campo-error" role="alert">{{ mensajeError() }}</p>
+    }
+
+    <div class="acciones">
+      <button type="button" class="boton boton-secundario" (click)="cerrar()">Cancelar</button>
+      <button type="submit" class="boton" [disabled]="eliminando()">
+        {{ pideReemplazo() ? 'Pasar y eliminar' : 'Eliminar' }}
+      </button>
+    </div>
+  </form>
+</dialog>

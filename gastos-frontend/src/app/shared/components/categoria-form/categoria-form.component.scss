@@ -1,0 +1,84 @@
+form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 0.375rem;
+  padding: 0;
+  font-weight: 600;
+}
+
+.tipos {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.tipo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+
+  input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    accent-color: var(--tinta);
+  }
+}
+
+.opciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr));
+  gap: 0.375rem;
+}
+
+.opcion {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 2.75rem;
+  border-radius: 6px;
+  color: var(--papel);
+  cursor: pointer;
+
+  input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  &:has(:focus-visible) {
+    outline: 3px solid var(--foco);
+    outline-offset: 2px;
+  }
+}
+
+.marca {
+  visibility: hidden;
+}
+
+.opcion:has(:checked) .marca {
+  visibility: visible;
+}
+
+.opcion-icono {
+  color: var(--tinta-suave);
+  background: var(--fondo);
+
+  &:has(:checked) {
+    color: var(--papel);
+    background: var(--color-elegido);
+  }
+}

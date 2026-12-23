@@ -1,0 +1,50 @@
+<div class="cabecera">
+  <h1>Categorías predeterminadas</h1>
+  <button type="button" class="boton" (click)="formulario.abrir()">
+    <span class="material-icons" aria-hidden="true">add</span>
+    Nueva categoría
+  </button>
+</div>
+<p class="ayuda">
+  Las ven todos los usuarios. Si desactiva una, no se podrá usar en registros nuevos, pero los anteriores se conservan.
+</p>
+
+@if (fallo()) {
+  <div class="estado">
+    <p>No se pudieron cargar las categorías.</p>
+    <button type="button" class="boton" (click)="cargar()">Reintentar</button>
+  </div>
+} @else if (categorias()) {
+  <ul class="lista-categorias">
+    @for (categoria of categorias(); track categoria.id) {
+      <li>
+        <app-icono-categoria [icono]="categoria.icono" [color]="categoria.color" />
+        <span class="nombre">
+          {{ categoria.nombre }}
+          <span class="nota detalle">
+            {{ categoria.tipo === 'GASTO' ? 'Gasto' : 'Ingreso' }}{{ categoria.activa ? '' : ', desactivada' }}
+          </span>
+        </span>
+        <button
+          type="button"
+          class="boton-icono"
+          [attr.aria-label]="'Editar ' + categoria.nombre"
+          (click)="formulario.abrir(categoria)">
+          <span class="material-icons" aria-hidden="true">edit</span>
+        </button>
+        <button
+          type="button"
+          class="boton boton-secundario estado-boton"
+          [disabled]="guardandoId() === categoria.id"
+          [attr.aria-label]="(categoria.activa ? 'Desactivar ' : 'Activar ') + categoria.nombre"
+          (click)="cambiarEstado(categoria)">
+          {{ categoria.activa ? 'Desactivar' : 'Activar' }}
+        </button>
+      </li>
+    }
+  </ul>
+} @else {
+  <p class="estado" role="status">Cargando categorías…</p>
+}
+
+<app-categoria-form #formulario (guardar)="guardar($event)" />

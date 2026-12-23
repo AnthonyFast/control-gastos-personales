@@ -29,11 +29,28 @@ export const routes: Routes = [
         loadComponent: () => import('./features/panel/panel.component').then((m) => m.PanelComponent),
       },
       {
+        path: 'categorias',
+        title: 'Categorías | Control de gastos',
+        canActivate: [roleGuard],
+        data: { rol: 'USUARIO' },
+        loadComponent: () => import('./features/categorias/categorias.component').then((m) => m.CategoriasComponent),
+      },
+      {
         path: 'admin/usuarios',
         title: 'Usuarios | Control de gastos',
         canActivate: [roleGuard],
         data: { rol: 'ADMINISTRADOR' },
         loadComponent: () => import('./features/admin/usuarios/usuarios.component').then((m) => m.UsuariosComponent),
+      },
+      {
+        path: 'admin/categorias',
+        title: 'Categorías predeterminadas | Control de gastos',
+        canActivate: [roleGuard],
+        data: { rol: 'ADMINISTRADOR' },
+        loadComponent: () =>
+          import('./features/admin/categorias/categorias-predeterminadas.component').then(
+            (m) => m.CategoriasPredeterminadasComponent,
+          ),
       },
     ],
   },

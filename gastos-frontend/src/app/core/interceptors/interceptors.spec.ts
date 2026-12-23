@@ -1,9 +1,9 @@
-import { HttpClient, provideHttpClient, withInterceptors } from '@angular/common/http';
+import { HttpClient, HttpContext, provideHttpClient, withInterceptors } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { AuthService } from '../services/auth.service';
 import { NotificacionService } from '../services/notificacion.service';
-import { errorInterceptor } from './error.interceptor';
+import { errorInterceptor, SIN_AVISO } from './error.interceptor';
 import { jwtInterceptor } from './jwt.interceptor';
 
 describe('Interceptores', () => {
@@ -72,5 +72,14 @@ describe('Interceptores', () => {
   it('RNF-03: los errores por campo se dejan al formulario', () => {
     responderError('/api/v1/gastos', 400, { mensaje: 'Revise', campos: [{ campo: 'monto', mensaje: 'Mal' }] });
     expect(notificacionService.mostrarError).not.toHaveBeenCalled();
+  });
+
+  it('RF-08: una petición marcada con SIN_AVISO muestra ella misma su error', () => {
+    const context = new HttpContext().set(SIN_AVISO, true);
+    http.delete('/api/v1/categorias/13', { context }).subscribe({ error: () => (recibioError = true) });
+    servidor.expectOne('/api/v1/categorias/13').flush({ mensaje: 'En uso' }, { status: 409, statusText: 'Error' });
+
+    expect(notificacionService.mostrarError).not.toHaveBeenCalled();
+    expect(recibioError).toBeTrue();
   });
 });
