@@ -1,0 +1,127 @@
+// Celular: cada usuario es un bloque. Desde 900 px: tabla
+.buscador {
+  max-width: 28rem;
+  margin: 1.25rem 0;
+}
+
+.estado {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  padding: 1.5rem 0;
+}
+
+table,
+tbody,
+tr,
+td {
+  display: block;
+}
+
+thead {
+  display: none;
+}
+
+table {
+  overflow-wrap: anywhere;
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+}
+
+tr {
+  padding: 1rem;
+
+  & + tr {
+    border-top: 1px solid var(--linea);
+  }
+}
+
+td {
+  padding: 0.125rem 0;
+
+  &[data-titulo] {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+
+    &::before {
+      content: attr(data-titulo);
+      color: var(--tinta-suave);
+    }
+  }
+}
+
+.persona {
+  padding-bottom: 0.5rem;
+
+  strong,
+  span {
+    display: block;
+  }
+}
+
+.correo {
+  color: var(--tinta-suave);
+}
+
+.accion {
+  padding-top: 0.75rem;
+}
+
+.accion .boton {
+  width: 100%;
+  min-height: 2.75rem;
+}
+
+.activo {
+  font-weight: 600;
+  color: var(--exito);
+}
+
+.inactivo {
+  font-weight: 600;
+  color: var(--error);
+}
+
+@media (min-width: 900px) {
+  table {
+    display: table;
+    width: 100%;
+    border-spacing: 0;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tbody {
+    display: table-row-group;
+  }
+
+  tr {
+    display: table-row;
+  }
+
+  th,
+  td,
+  td[data-titulo] {
+    display: table-cell;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  td {
+    border-top: 1px solid var(--linea);
+
+    &[data-titulo]::before {
+      content: none;
+    }
+  }
+
+  .accion {
+    width: 1%;
+    white-space: nowrap;
+  }
+}

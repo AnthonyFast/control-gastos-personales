@@ -1,0 +1,32 @@
+// Estilos que comparten los formularios de inicio de sesión y de registro
+form {
+  display: grid;
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.con-ojo {
+  position: relative;
+
+  input {
+    padding-right: 3.25rem;
+
+    // Edge agrega su propio ojo; se oculta para que no salgan dos
+    &::-ms-reveal {
+      display: none;
+    }
+  }
+
+  app-ver-contrasena {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+}
+
+.aviso {
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--error);
+  color: var(--error);
+  background: #fdf0ef;
+}

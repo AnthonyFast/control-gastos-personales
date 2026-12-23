@@ -1,0 +1,6 @@
+# Desarrollo: la base de datos está en el equipo del integrante
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:${DB_PUERTO:5433}/gastos_db
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}

@@ -1,0 +1,83 @@
+<app-marco>
+  <h1>Cree su cuenta</h1>
+
+  <form [formGroup]="formulario" (ngSubmit)="registrar()" novalidate>
+    @if (mensajeError()) {
+      <p class="aviso" role="alert">{{ mensajeError() }}</p>
+    }
+
+    @let errorNombre = obtenerMensaje('nombre');
+    <div class="campo">
+      <label for="nombre">Nombre completo</label>
+      <input
+        id="nombre"
+        type="text"
+        formControlName="nombre"
+        autocomplete="name"
+        aria-describedby="nombre-error"
+        [attr.aria-invalid]="!!errorNombre" />
+      @if (errorNombre) {
+        <p id="nombre-error" class="campo-error">{{ errorNombre }}</p>
+      }
+    </div>
+
+    @let errorCorreo = obtenerMensaje('correo');
+    <div class="campo">
+      <label for="correo">Correo electrónico</label>
+      <input
+        id="correo"
+        type="email"
+        formControlName="correo"
+        autocomplete="username"
+        aria-describedby="correo-error"
+        [attr.aria-invalid]="!!errorCorreo" />
+      @if (errorCorreo) {
+        <p id="correo-error" class="campo-error">{{ errorCorreo }}</p>
+      }
+    </div>
+
+    @let errorContrasena = obtenerMensaje('contrasena');
+    <div class="campo">
+      <label for="contrasena">Contraseña</label>
+      <div class="con-ojo">
+        <input
+          #campoContrasena
+          id="contrasena"
+          type="password"
+          formControlName="contrasena"
+          autocomplete="new-password"
+          aria-describedby="contrasena-ayuda"
+          [attr.aria-invalid]="!!errorContrasena" />
+        <app-ver-contrasena [campo]="campoContrasena" />
+      </div>
+      <p id="contrasena-ayuda" [class]="errorContrasena ? 'campo-error' : 'campo-ayuda'">
+        {{ errorContrasena || 'Al menos 8 caracteres, con letras y números' }}
+      </p>
+    </div>
+
+    @let errorConfirmacion = obtenerMensaje('confirmacionContrasena');
+    <div class="campo">
+      <label for="confirmacion">Repita la contraseña</label>
+      <div class="con-ojo">
+        <input
+          #campoConfirmacion
+          id="confirmacion"
+          type="password"
+          formControlName="confirmacionContrasena"
+          autocomplete="new-password"
+          aria-describedby="confirmacion-error"
+          [attr.aria-invalid]="!!errorConfirmacion" />
+        <app-ver-contrasena [campo]="campoConfirmacion" />
+      </div>
+      @if (errorConfirmacion) {
+        <p id="confirmacion-error" class="campo-error">{{ errorConfirmacion }}</p>
+      }
+    </div>
+
+    <button type="submit" class="boton" [disabled]="enviando()">
+      {{ enviando() ? 'Creando cuenta…' : 'Crear cuenta' }}
+    </button>
+  </form>
+
+  <p>¿Ya tiene una cuenta? <a routerLink="/login">Iniciar sesión</a></p>
+</app-marco>

@@ -1,0 +1,23 @@
+<app-franja-categorias class="franja" />
+
+<header class="barra">
+  <p class="sistema">Control de gastos</p>
+  <p class="nombre">{{ nombre() }}</p>
+  <button type="button" class="salir" (click)="cerrarSesion()">
+    <span class="material-icons" aria-hidden="true">logout</span>
+    <span class="salir-texto">Cerrar sesión</span>
+  </button>
+</header>
+
+<nav class="menu" aria-label="Principal">
+  @for (opcion of opciones(); track opcion.ruta) {
+    <a [routerLink]="opcion.ruta" routerLinkActive="activa" ariaCurrentWhenActive="page">
+      <span class="material-icons" aria-hidden="true">{{ opcion.icono }}</span>
+      {{ opcion.texto }}
+    </a>
+  }
+</nav>
+
+<main class="contenido">
+  <router-outlet />
+</main>

@@ -1,0 +1,6 @@
+# Producción: docker-compose.yml entrega los datos de conexión como variables de entorno
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}

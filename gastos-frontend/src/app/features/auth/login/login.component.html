@@ -1,0 +1,49 @@
+<app-marco>
+  <h1>Inicie sesión</h1>
+
+  <form [formGroup]="formulario" (ngSubmit)="iniciarSesion()" novalidate>
+    @if (mensajeError()) {
+      <p class="aviso" role="alert">{{ mensajeError() }}</p>
+    }
+
+    @let correo = formulario.controls.correo;
+    <div class="campo">
+      <label for="correo">Correo electrónico</label>
+      <input
+        id="correo"
+        type="email"
+        formControlName="correo"
+        autocomplete="username"
+        aria-describedby="correo-error"
+        [attr.aria-invalid]="correo.touched && correo.invalid" />
+      @if (correo.touched && correo.invalid) {
+        <p id="correo-error" class="campo-error">Ingrese su correo electrónico</p>
+      }
+    </div>
+
+    @let contrasena = formulario.controls.contrasena;
+    <div class="campo">
+      <label for="contrasena">Contraseña</label>
+      <div class="con-ojo">
+        <input
+          #campoContrasena
+          id="contrasena"
+          type="password"
+          formControlName="contrasena"
+          autocomplete="current-password"
+          aria-describedby="contrasena-error"
+          [attr.aria-invalid]="contrasena.touched && contrasena.invalid" />
+        <app-ver-contrasena [campo]="campoContrasena" />
+      </div>
+      @if (contrasena.touched && contrasena.invalid) {
+        <p id="contrasena-error" class="campo-error">Ingrese su contraseña</p>
+      }
+    </div>
+
+    <button type="submit" class="boton" [disabled]="enviando()">
+      {{ enviando() ? 'Iniciando sesión…' : 'Iniciar sesión' }}
+    </button>
+  </form>
+
+  <p>¿No tiene una cuenta? <a routerLink="/registro">Crear cuenta</a></p>
+</app-marco>
